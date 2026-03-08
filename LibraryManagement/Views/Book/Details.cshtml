@@ -1,0 +1,41 @@
+﻿@model LibraryManagement.Models.Book
+
+<div class="page-header">
+    <h1 class="page-title">Book Details</h1>
+    <div style="display: flex; gap: 1rem;">
+        <a asp-action="List" class="btn-premium" style="background: var(--secondary);">
+            <i class="fas fa-arrow-left"></i>
+            Back
+        </a>
+        <a asp-action="Create" class="btn-premium">
+            <i class="fas fa-edit"></i>
+            Edit Book
+        </a>
+    </div>
+</div>
+
+<div style="max-width: 700px;">
+    <div class="card-premium">
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: center;">
+            <div style="background: #f1f5f9; padding: 3rem; border-radius: var(--radius); display: flex; justify-content: center; align-items: center;">
+                <i class="fas fa-book" style="font-size: 5rem; color: var(--primary); opacity: 0.2;"></i>
+            </div>
+            <div>
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600;">Title</span>
+                    <h2 style="margin: 0; font-weight: 700;">@Model.Title</h2>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600;">Author</span>
+                    <p style="margin: 0; font-size: 1.125rem; font-weight: 500;">@Model.Author</p>
+                </div>
+
+                <div class="form-group">
+                    <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600;">Valuation</span>
+                    <p style="margin: 0; font-size: 1.5rem; font-weight: 700; color: #059669;">$@Model.Price</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

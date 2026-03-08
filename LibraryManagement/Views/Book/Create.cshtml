@@ -1,0 +1,47 @@
+﻿@model LibraryManagement.Models.Book
+
+<div class="page-header">
+    <h1 class="page-title">Add New Book</h1>
+    <a asp-action="List" class="btn-premium" style="background: var(--secondary);">
+        <i class="fas fa-arrow-left"></i>
+        Back to Catalog
+    </a>
+</div>
+
+<div style="max-width: 600px;">
+    <div class="card-premium">
+        <form asp-action="Create" method="post">
+            <div class="form-group">
+                <label class="label-custom">Book Title</label>
+                <input asp-for="Title" class="input-premium" placeholder="e.g. The Great Gatsby" />
+                <span asp-validation-for="Title" class="text-danger" style="font-size: 0.875rem;"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="label-custom">Author Name</label>
+                <input asp-for="Author" class="input-premium" placeholder="e.g. F. Scott Fitzgerald" />
+                <span asp-validation-for="Author" class="text-danger" style="font-size: 0.875rem;"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="label-custom">Price (USD)</label>
+                <div style="position: relative;">
+                    <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--secondary);">$</span>
+                    <input asp-for="Price" class="input-premium" style="padding-left: 2rem;" placeholder="0.00" />
+                </div>
+                <span asp-validation-for="Price" class="text-danger" style="font-size: 0.875rem;"></span>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <button type="submit" class="btn-premium" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-save"></i>
+                    Register Book
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

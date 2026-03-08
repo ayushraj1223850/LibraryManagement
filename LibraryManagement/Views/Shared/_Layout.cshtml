@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Library Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <a href="/" class="sidebar-brand">
+                <i class="fas fa-book-open"></i>
+                <span>LibManage</span>
+            </a>
+            <ul class="nav-menu">
+                <li>
+                    <a asp-controller="Book" asp-action="List" class="nav-link-custom @(ViewContext.RouteData.Values["controller"]?.ToString() == "Book" && ViewContext.RouteData.Values["action"]?.ToString() == "List" ? "active" : "")">
+                        <i class="fas fa-list"></i>
+                        <span>Book Catalog</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Book" asp-action="Create" class="nav-link-custom @(ViewContext.RouteData.Values["controller"]?.ToString() == "Book" && ViewContext.RouteData.Values["action"]?.ToString() == "Create" ? "active" : "")">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add New Book</span>
+                    </a>
+                </li>
+                <li>
+                    <hr style="opacity: 0.1; margin: 1.5rem 0;" />
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="Index" class="nav-link-custom @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Home" asp-action="Privacy" class="nav-link-custom">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="container-fluid">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
